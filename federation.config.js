@@ -13,6 +13,7 @@ module.exports = withNativeFederation({
   },
 
   skip: [
+    '@dandy1103/ui/document-preview',
     'rxjs/ajax',
     'rxjs/fetch',
     'rxjs/testing',
