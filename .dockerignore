@@ -1,6 +1,0 @@
-node_modules
-dist
-.git
-.angular
-.env
-.env.*

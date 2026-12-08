@@ -2,7 +2,7 @@ name: Publish platform artifact
 
 on:
   push:
-    branches: [develop, main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -88,8 +88,8 @@ jobs:
             "$repository:$GITHUB_REF_NAME-$GITHUB_SHA,build-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             "$APP.tar.gz:application/gzip"
 
-      - name: Notify develop platform to update channel
-        if: github.ref_name == 'develop'
+      - name: Notify master platform to update channel
+        if: github.ref_name == 'master'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.PLATFORM_DISPATCH_TOKEN }}
@@ -97,7 +97,7 @@ jobs:
           gh api repos/Dandy1103/noah-platform/dispatches \
             --method POST \
             -f event_type=platform-artifact-published \
-            -F 'client_payload[channel]=develop' \
+            -F 'client_payload[channel]=master' \
             -F "client_payload[source_repository]=$GITHUB_REPOSITORY" \
             -F "client_payload[source_branch]=$GITHUB_REF_NAME" \
             -F "client_payload[sha]=$GITHUB_SHA"
