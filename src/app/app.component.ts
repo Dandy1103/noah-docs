@@ -1,22 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { signedIn } from './require-session';
+import { SidenavComponent } from './layout/sidenav/sidenav.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, SidenavComponent],
   templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
 })
-export class AppComponent {
-  readonly shellReady = signal(false);
-
-  constructor() {
-    void this.open();
-  }
-
-  private async open(): Promise<void> {
-    if (!await signedIn()) return;
-    this.shellReady.set(true);
-  }
-}
+export class AppComponent {}
