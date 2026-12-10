@@ -1,6 +1,7 @@
 /dist
 /node_modules
 /.angular/cache
+/tsconfig.federation.json
 /.env
 /.env.*
 !.env.example
